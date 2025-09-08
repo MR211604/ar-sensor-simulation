@@ -5,7 +5,7 @@ export interface SensorData {
   timeout?: number;
 }
 
-const BASE_URL = "http://localhost:3000";
+const BASE_URL = "http://192.168.0.9:3000";
 
 export async function fetchSensor({ timeout = 3000 }: SensorData) {
   try {

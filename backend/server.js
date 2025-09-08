@@ -1,14 +1,10 @@
 import express from "express";
 import cors from "cors";
-import { sensor } from "./constants";
+import { sensor } from "./constants.js";
 
 const app = express();
 app.use(cors());
 app.use(express.json());
-
-setInterval(() => {
-  randomUpdate();
-}, 4000);
 
 // Obtener la informacion del sensor
 app.get("/api/sensor", (req, res) => {
@@ -52,5 +48,5 @@ app.post("/api/sensor", (req, res) => {
 });
 
 app.listen(3000, () => {
-  console.log("Server running on http://localhost:3000");
+  console.log("Server running on http://192.168.0.9:3000");
 });

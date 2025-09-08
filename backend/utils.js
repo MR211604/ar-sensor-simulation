@@ -1,4 +1,4 @@
-import { sensor } from "./constants";
+import { sensor } from "./constants.js";
 
 export function randomUpdate() {
   sensor.temperature = +(sensor.temperature + (Math.random() - 1) * 2).toFixed(

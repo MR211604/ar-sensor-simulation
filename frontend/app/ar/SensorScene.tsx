@@ -4,7 +4,7 @@ import {
   ViroFlexView,
   ViroNode,
   ViroText,
-} from "@viro-community/react-viro";
+} from "@reactvision/react-viro";
 
 export interface Sensor {
   id?: string;

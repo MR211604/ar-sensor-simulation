@@ -1,6 +1,6 @@
 import OverlayControls from "@/components/OverlayControls";
 import { useSensorPoll } from "@/hooks/useSensorPoll";
-import { ViroARSceneNavigator } from "@viro-community/react-viro";
+import { ViroARSceneNavigator } from "@reactvision/react-viro";
 import { useRef } from "react";
 import { SafeAreaView } from "react-native";
 import { SensorData, updateSensor } from "./api";
