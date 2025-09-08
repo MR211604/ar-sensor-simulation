@@ -6,6 +6,19 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+//Actualizando el sensor cada 5 segundos
+function generateRandomValue(min, max) {
+  return Math.random() * (max - min) + min;
+}
+
+setInterval(() => {
+  sensor.temperature = +generateRandomValue(20, 30).toFixed(1);
+  sensor.humidity = +generateRandomValue(40, 60).toFixed(1);
+  if (sensor.temperature <= 28 && sensor.humidity <= 55) sensor.status = "OK";
+  if (sensor.temperature > 28 && sensor.humidity > 55) sensor.status = "WARN";
+  if (sensor.temperature > 40 && sensor.humidity > 70) sensor.status = "ERROR";
+}, 500);
+
 // Obtener la informacion del sensor
 app.get("/api/sensor", (req, res) => {
   //Simulando latencia

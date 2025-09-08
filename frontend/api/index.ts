@@ -16,9 +16,7 @@ export async function fetchSensor({ timeout = 3000 }: SensorData) {
   }
 }
 
-export async function updateSensor({
-  payload,
-}: SensorData & { payload?: Partial<SensorData> }) {
+export async function updateSensor(payload: any) {
   try {
     const res = await axios.post(`${BASE_URL}/api/sensor`, payload);
     return res.data;

@@ -1,5 +1,5 @@
-import { Sensor } from "@/app/ar/SensorScene";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Sensor } from "./ar/SensorScene";
 
 interface OverlayControlsProps {
   sensor: Sensor | null;
@@ -9,6 +9,7 @@ interface OverlayControlsProps {
   onDecHum: () => void;
   onSetStatus: (status: string) => void;
   onForce: () => void;
+  onForceUpdateAR: () => void;
 }
 
 export default function OverlayControls({
@@ -19,6 +20,7 @@ export default function OverlayControls({
   onDecHum,
   onSetStatus,
   onForce,
+  onForceUpdateAR,
 }: OverlayControlsProps) {
   return (
     <View style={styles.container}>
@@ -65,6 +67,10 @@ export default function OverlayControls({
 
       <TouchableOpacity style={styles.forceBtn} onPress={onForce}>
         <Text>Forzar lectura</Text>
+      </TouchableOpacity>
+
+      <TouchableOpacity style={styles.updateARBtn} onPress={onForceUpdateAR}>
+        <Text style={styles.updateARText}>🔄 Actualizar AR</Text>
       </TouchableOpacity>
     </View>
   );
@@ -113,5 +119,17 @@ const styles = StyleSheet.create({
     borderRadius: 6,
     borderWidth: 1,
     borderColor: "#666",
+  },
+  updateARBtn: {
+    marginTop: 8,
+    padding: 10,
+    borderRadius: 6,
+    borderWidth: 2,
+    borderColor: "#007AFF",
+    backgroundColor: "#007AFF",
+  },
+  updateARText: {
+    color: "#ffffff",
+    fontWeight: "600",
   },
 });
